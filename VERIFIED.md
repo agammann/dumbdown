@@ -1,5 +1,9 @@
 # Verification
 
+## November 20, 2026 UTC — v1.0.5 source release
+
+Version 1.0.5 was published from commit `ba25ba4` with a source ZIP and checksum files. The release workflow passed on Linux and Windows and exercised the extracted source package with Node 24.0.0 and 26.13.1. [Release and checksums](https://github.com/agammann/dumbdown/releases/tag/v1.0.5) · [Release verification](https://github.com/agammann/dumbdown/actions/runs/44682837349)
+
 ## November 17, 2026 — source candidate checks
 
 Windows checks used the exact Node 24.0.0 and 26.13.1 workflow floors with their bundled npm versions. Frozen installations, tests, TypeScript, lint and production builds passed. The 1.0.5 source candidate updates Vite to 8.3.8 with Rolldown 1.2.19 and preserves the native Linux libc constraints. Its local stdio argument ceiling is 32 elements for a tool with three scalar inputs. CLI and MCP versions come from the package metadata.
@@ -12,7 +16,7 @@ At the November 17 check, the required full audit failed on the Picomatch adviso
 
 ## November 19, 2026 dependency audit recheck
 
-GitHub withdrew the Picomatch advisory on November 18. The required dependency audit reported zero advisories on the candidate lockfile when rerun on November 19. The source candidate remains a draft. [Advisory record](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+GitHub withdrew the Picomatch advisory on November 18. The required dependency audit reported zero advisories on the candidate lockfile when rerun on November 19. The source was still a draft at that check. [Advisory record](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
 
 ## October 7, 2026 — version 1 source checks
 
