@@ -1,8 +1,10 @@
 # Version 1 support and recovery
 
-The published v1.0.4 source archive was verified with Node.js 24 and npm on Windows x64 and Linux. The current development checkout supports Node 24.x or Node 26.13.1+ within Node 26; its exact runtime and platform checks are recorded separately. The web app's ordinary controls work without native WebMCP. Its native tool requires experimental browser support; it uses the selected mode and the same visible explanation.
+The [v1.0.5 source release](https://github.com/agammann/dumbdown/releases/tag/v1.0.5) supports Node.js 24.x or Node 26.13.1+ within Node 26, with npm. The development checkout includes later changes. The earlier v1.0.4 source archive was verified with Node.js 24 and npm on Windows x64 and Linux. See [verification](../VERIFIED.md) for the release and checkout checks.
 
-The unpublished 1.0.5 source candidate identifies native explanations as consequential operations with untrusted generated output. The local stdio tool accepts three scalar inputs under a 32-element ceiling and identifies external provider use through its metadata and description.
+The web app's ordinary controls work without native WebMCP. Its native tool requires experimental browser support and uses the selected mode and the same visible explanation.
+
+Version 1.0.5 identifies native explanations as consequential operations with untrusted generated output. The local stdio tool accepts three scalar inputs under a 32-element ceiling and identifies external provider use through its metadata and description.
 
 Optional hosted web explanations and the CLI/stdio adapters use your own OpenAI API key and API credit. GPT-5.4 is the tested model. The Node adapters accept an explicit `OPENAI_MODEL` override, but another model is outside the tested v1 scope. The public site never substitutes an operator key for a visitor key.
 

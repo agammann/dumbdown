@@ -1,6 +1,6 @@
 # Changelog
 
-Version 1.0.5 remains an unpublished source candidate.
+Version 1.0.5 is the latest published source release. [Release and checksums](https://github.com/agammann/dumbdown/releases/tag/v1.0.5)
 
 ## 1.0.5
 
