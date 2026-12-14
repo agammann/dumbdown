@@ -198,6 +198,7 @@ export default function Home() {
     setError("");
   }
   function selectExample(i: number) {
+    document.getElementById("source-heading")?.focus();
     revision.current++;
     setSource(examples[i].source);
     setKind(examples[i].kind);
@@ -274,6 +275,21 @@ export default function Home() {
             <Lightbulb size={33} />
           </div>
         </section>
+        <div className="examples">
+          <span>Try an example</span>
+          <div>
+            {examples.map((example, i) => (
+              <button
+                disabled={busy}
+                key={example.name}
+                onClick={() => selectExample(i)}
+              >
+                {example.name}
+                <ArrowRight size={13} />
+              </button>
+            ))}
+          </div>
+        </div>
         <section className="inference-panel" aria-label="Explanation mode">
           <div className="segmented" role="group" aria-label="Choose explanation mode">
             <button disabled={busy} aria-pressed={mode === "device"} className={mode === "device" ? "selected" : ""} onClick={() => { clearCredentials(); preferences.current.mode = "device"; setMode("device"); }}>On this device · experimental</button>
@@ -321,7 +337,7 @@ export default function Home() {
         <div className="workspace">
           <section className="source-panel" aria-labelledby="source-heading">
             <div className="panel-heading">
-              <h2 id="source-heading">
+              <h2 id="source-heading" tabIndex={-1}>
                 <span className="section-number orange">01</span>The complicated
                 part
               </h2>
@@ -378,21 +394,6 @@ export default function Home() {
                   : "Paste the technical documentation here…"
               }
             />
-            <div className="examples">
-              <span>Try an example</span>
-              <div>
-                {examples.map((example, i) => (
-                  <button
-                    disabled={busy}
-                    key={example.name}
-                    onClick={() => selectExample(i)}
-                  >
-                    {example.name}
-                    <ArrowRight size={13} />
-                  </button>
-                ))}
-              </div>
-            </div>
             <div className="source-toolbar">
               <span>{source.length.toLocaleString()} / {MAX_SOURCE.toLocaleString()}</span>
               {busy ? (
@@ -438,10 +439,12 @@ export default function Home() {
                   {error}
                 </div>
               )}
-              {changed && result && (
+              {!busy && changed && result && (
                 <p className="result-note">
-                  Showing the previous explanation. Generate again to update this
-                  explanation.
+                  {sampleVisible
+                    ? "This saved example only explains the original snippet."
+                    : "This explanation was generated for your previous input."}{" "}
+                  Choose “Dumb it down” to explain the current input.
                 </p>
               )}
               {busy ? (

@@ -34,9 +34,9 @@ export function ExplanationView({
     <div className="explanation">
       <div className="result-label">
         <span className="result-type">
-          {isSample ? "Hand-written example" : "AI explanation"}
+          {isSample ? "Saved example" : "AI-generated explanation"}
         </span>
-        <span>{isSample ? "No API call" : "Check against your source"}</span>
+        <span>{isSample ? "Hand-written · No API call" : "Check against your source"}</span>
       </div>
       <h3>{result.title}</h3>
       <p className="summary">{result.summary}</p>
