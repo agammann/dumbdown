@@ -1,6 +1,10 @@
 # Changelog
 
-Version 1.0.5 is the latest published source release. [Release and checksums](https://github.com/agammann/dumbdown/releases/tag/v1.0.5)
+[Latest source release](https://github.com/agammann/dumbdown/releases/latest)
+
+## 1.0.6
+
+Show examples before the API key controls and move focus to the source when an example is selected. Label the saved explanation and warn when the input changes.
 
 ## 1.0.5
 

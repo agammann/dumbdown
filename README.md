@@ -2,9 +2,9 @@
 
 Less jargon. More understanding. Explain code or technical documentation with a big idea, analogy, walkthrough, terms, example and caveats at your chosen reading level.
 
-[Open dumbdown](https://dumbdown.alx21.chatgpt.site) · [Download v1.0.5 source](https://github.com/agammann/dumbdown/releases/tag/v1.0.5) · [Verification](VERIFIED.md)
+[Open dumbdown](https://dumbdown.alx21.chatgpt.site) · [Download source](https://github.com/agammann/dumbdown/releases/latest) · [Verification](VERIFIED.md)
 
-Version 1.0.5 is the latest published source release. This checkout includes later updates.
+This checkout contains version 1.0.6.
 
 ## Start in the browser
 
@@ -29,10 +29,10 @@ The browser app does not save source, keys or explanations in browser storage or
 
 ## Install the source
 
-The v1.0.5 source release supports Node.js **24.x** or **26.13.1 and later within Node 26**, with npm. Download the [source ZIP](https://github.com/agammann/dumbdown/releases/download/v1.0.5/dumbdown_1.0.5_source.zip) and [SHA256SUMS](https://github.com/agammann/dumbdown/releases/download/v1.0.5/SHA256SUMS). Compare the ZIP's SHA-256 hash with the listed checksum, then extract the archive into a new folder. On Windows, run this command to calculate the hash.
+Version 1.0.6 supports Node.js **24.x** or **26.13.1 and later within Node 26**, with npm. Download the versioned source ZIP and SHA256SUMS from the [latest release](https://github.com/agammann/dumbdown/releases/latest). Compare the ZIP's SHA-256 hash with the listed checksum, then extract the archive into a new folder. On Windows, use the downloaded filename in this command to calculate the hash.
 
 ```powershell
-Get-FileHash .\dumbdown_1.0.5_source.zip -Algorithm SHA256
+Get-FileHash .\dumbdown_1.0.6_source.zip -Algorithm SHA256
 ```
 
 From the extracted root:
