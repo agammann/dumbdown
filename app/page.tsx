@@ -282,6 +282,24 @@ export default function Home() {
             </div>
           </details>
         </section>
+        <section className="free-example" aria-labelledby="docs-title">
+          <p className="result-type">Saved documentation example · No key or download</p>
+          <h2 id="docs-title">Can I edit a note offline?</h2>
+          <details>
+            <summary>See the documentation and walkthrough</summary>
+            <p><strong>From a fictional notes guide</strong></p>
+            <p>Offline edits are queued locally. Sync resumes on reconnection.
+              If another device modified the same note, both versions are retained for manual review.</p>
+            <p><strong>In plain language</strong></p>
+            <p>Yes. Think of an outbox. Your changes wait on this device until you’re back online.</p>
+            <ol>
+              <li>Edit your packing list on the train without a signal.</li>
+              <li>When you reconnect, the app sends your changes.</li>
+              <li>If someone also edited the list at home, compare both copies.
+                The app won’t choose one for you.</li>
+            </ol>
+          </details>
+        </section>
         <section className="inference-panel" aria-label="Explanation mode">
           <div className="segmented" role="group" aria-label="Choose explanation mode">
             <button disabled={busy} aria-pressed={mode === "device"} className={mode === "device" ? "selected" : ""} onClick={() => { clearCredentials(); preferences.current.mode = "device"; setMode("device"); }}>On this device · experimental</button>
