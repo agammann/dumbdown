@@ -36,6 +36,15 @@ try {
   });
   await page.goto(origin);assert.match(await page.title(),/^dumbdown/);await page.getByRole('heading',{name:/Less jargon/}).waitFor();assert.equal(await page.locator('vite-error-overlay').count(),0);
   assert.equal(await page.getByRole('button',{name:'OpenAI · your API key',exact:true}).getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#visitor-key').inputValue(),'');assert.equal(await page.locator('#hosted-consent').isChecked(),false);assert.equal(requests.length,0);report.checks.push('Initial hosted mode requires a fresh key, consent and an explicit request.');
+  const walkthrough = page.locator('.free-example > details > summary');
+  assert(await walkthrough.evaluate(el => el.getBoundingClientRect().bottom < document.querySelector('#visitor-key').getBoundingClientRect().top));
+  await walkthrough.press('Enter');
+  assert(await page.locator('.free-example code').isVisible());
+  assert(await page.getByText('Hand-written · No API call').isVisible());
+  assert(await page.getByText('Restart the wait').isVisible());
+  assert.equal(requests.length, 0);
+  await walkthrough.press('Enter');
+  report.checks.push('Free debounce walkthrough opens above hosted setup by keyboard without a request.');
   const source=await page.locator('#source').inputValue();assert(source.length>10);
   await page.getByRole('button',{name:'OpenAI · your API key',exact:true}).click();
   await page.getByRole('button',{name:'Dumb it down',exact:true}).click();assert.equal(requests.length,0);report.checks.push('Missing key prevents a request.');

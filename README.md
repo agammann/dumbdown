@@ -8,7 +8,7 @@ This checkout contains version 1.0.6.
 
 ## Start in the browser
 
-1. Open the site and try the included debounce example, or paste a nonprivate snippet. The initial explanation is a labeled, hand-written sample.
+1. Choose **See the code and walkthrough** to read the hand-written debounce example without a key, download or API call. The example leaves your editor untouched.
 2. Choose **Code** or **Documentation** and your reading level.
 3. The initial **OpenAI · your API key** mode requires your API key and consent. For a free local experiment, choose **On this device · experimental** instead. Then select **Dumb it down** and compare the explanation with your original source.
 4. **Copy explanation** or **Download** saves Markdown. Keep your original source separately before closing or reloading.

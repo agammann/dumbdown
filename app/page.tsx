@@ -40,8 +40,8 @@ export default function Home() {
   const [source, setSource] = useState(examples[0].source);
   const [kind, setKind] = useState<ExplainInput["kind"]>("code");
   const [level, setLevel] = useState<ExplainInput["level"]>("beginner");
-  const [result, setResult] = useState<Explanation | null>(sample);
-  const [sampleVisible, setSampleVisible] = useState(true);
+  const [result, setResult] = useState<Explanation | null>(null);
+  const [sampleError, setSampleError] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [showConnect, setShowConnect] = useState(false);
@@ -96,7 +96,6 @@ export default function Home() {
         }
         if (requestRevision === revision.current) {
           setResult(explanation);
-          setSampleVisible(false);
           setChanged(false);
         }
         return {
@@ -203,15 +202,8 @@ export default function Home() {
     setSource(examples[i].source);
     setKind(examples[i].kind);
     setError("");
-    if (i === 0) {
-      setResult(sample);
-      setSampleVisible(true);
-      setChanged(false);
-    } else {
-      setResult(null);
-      setSampleVisible(false);
-      setChanged(false);
-    }
+    setResult(null);
+    setChanged(false);
   }
   async function submit() {
     try {
@@ -275,21 +267,21 @@ export default function Home() {
             <Lightbulb size={33} />
           </div>
         </section>
-        <div className="examples">
-          <span>Try an example</span>
-          <div>
-            {examples.map((example, i) => (
-              <button
-                disabled={busy}
-                key={example.name}
-                onClick={() => selectExample(i)}
-              >
-                {example.name}
-                <ArrowRight size={13} />
-              </button>
-            ))}
-          </div>
-        </div>
+        <section className="free-example" aria-labelledby="sample-title">
+          <p className="result-type">Free example · No key or download</p>
+          <h2 id="sample-title">What does debounce do?</h2>
+          <p>It waits for a pause. If you keep typing, the timer starts over with each keystroke.</p>
+          <details>
+            <summary>See the code and walkthrough</summary>
+            <div className="workspace">
+              <pre><code>{examples[0].source}</code></pre>
+              <div>
+                <ExplanationView result={sample} isSample onError={setSampleError} />
+                {sampleError && <p role="alert">{sampleError}</p>}
+              </div>
+            </div>
+          </details>
+        </section>
         <section className="inference-panel" aria-label="Explanation mode">
           <div className="segmented" role="group" aria-label="Choose explanation mode">
             <button disabled={busy} aria-pressed={mode === "device"} className={mode === "device" ? "selected" : ""} onClick={() => { clearCredentials(); preferences.current.mode = "device"; setMode("device"); }}>On this device · experimental</button>
@@ -303,6 +295,21 @@ export default function Home() {
             <p className="mode-note">Nothing is sent until you request an explanation. Cancel stops waiting, but OpenAI may already have processed the request. Hosted explanations can also be wrong; inspect the source.</p>
           </div>}
         </section>
+        <div className="examples">
+          <span>Load a snippet into the editor</span>
+          <div>
+            {examples.map((example, i) => (
+              <button
+                disabled={busy}
+                key={example.name}
+                onClick={() => selectExample(i)}
+              >
+                {example.name}
+                <ArrowRight size={13} />
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="preferences">
           <div className="level-control">
             <span id="level-label">Explain it for</span>
@@ -441,9 +448,7 @@ export default function Home() {
               )}
               {!busy && changed && result && (
                 <p className="result-note">
-                  {sampleVisible
-                    ? "This saved example only explains the original snippet."
-                    : "This explanation was generated for your previous input."}{" "}
+                  This explanation was generated for your previous input.{" "}
                   Choose “Dumb it down” to explain the current input.
                 </p>
               )}
@@ -459,7 +464,7 @@ export default function Home() {
               ) : result ? (
                 <ExplanationView
                   result={result}
-                  isSample={sampleVisible}
+                  isSample={false}
                   onError={setError}
                 />
               ) : (
