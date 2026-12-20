@@ -44,6 +44,9 @@ try {
   assert(await codeExample.locator('code').isVisible());
   assert(await codeExample.getByText('Hand-written · No API call').isVisible());
   assert(await codeExample.getByText('Restart the wait').isVisible());
+  await codeExample.getByText('Terms decoded').click();
+  assert.match(await codeExample.locator('dt:text-is("this") + dd').innerText(), /editor\.saveLater\(\).*latest call/);
+  assert.match(await codeExample.locator('dt:text-is("apply") + dd').innerText(), /fn\.apply\(this, args\).*separate argument/);
   assert.equal(requests.length, 0);
   await walkthrough.press('Enter');
   assert(await codeExample.locator('code').isHidden());

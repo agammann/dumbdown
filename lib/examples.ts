@@ -61,6 +61,16 @@ export const sample: Explanation = {
     },
     { term: "...args", meaning: "Collect every argument into an array." },
     {
+      term: "this",
+      meaning:
+        "In a call like editor.saveLater(), this refers to editor. The timer’s arrow function keeps that value from the latest call.",
+    },
+    {
+      term: "apply",
+      meaning:
+        "fn.apply(this, args) calls fn with that this value and passes each item in args as a separate argument.",
+    },
+    {
       term: "Closure",
       meaning:
         "A function remembers variables from the place where it was created.",
