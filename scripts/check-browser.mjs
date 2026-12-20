@@ -36,6 +36,8 @@ try {
   });
   await page.goto(origin);assert.match(await page.title(),/^dumbdown/);await page.getByRole('heading',{name:/Less jargon/}).waitFor();assert.equal(await page.locator('vite-error-overlay').count(),0);
   assert.equal(await page.getByRole('button',{name:'OpenAI · your API key',exact:true}).getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#visitor-key').inputValue(),'');assert.equal(await page.locator('#hosted-consent').isChecked(),false);assert.equal(requests.length,0);report.checks.push('Initial hosted mode requires a fresh key, consent and an explicit request.');
+  // Chrome can still be loading the page icons when the heading appears.
+  await page.waitForLoadState('networkidle');
   const requestCount = (await page.requests()).length;
   const codeExample = page.getByRole('region', { name: 'What does debounce do?', exact: true });
   const walkthrough = codeExample.getByText('See the code and walkthrough', { exact: true });
