@@ -209,7 +209,7 @@ function saveDraft(value) {
   byId('state').textContent = sample ? 'Example result' : 'Saved in memory';
   byId('saved').textContent = 'saveDraft(' + JSON.stringify(value) + ')';
   const intro = restarts
-    ? 'The next call stopped the first timer and started a new one. '
+    ? 'A new call replaced the pending save and restarted the wait. '
     : saves > 1 ? 'The earlier save had already run. ' : 'No new call interrupted the timer. ';
   explain(restarts ? 'Why only the last value?' : saves > 1 ? 'Why another save?' : 'The pause was long enough',
     intro + 'After at least ' + delay.value + ' ms of quiet, fn.apply runs saveDraft with the last value typed.', [7]);
