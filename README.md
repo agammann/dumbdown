@@ -1,6 +1,8 @@
 # dumbdown
 
-Less jargon. More understanding. Explain code or technical documentation with a big idea, analogy, walkthrough, terms, example and caveats at your chosen reading level.
+**Why does typing `h` and then `hello` save only `hello`?** Each call restarts a timer. After 500 ms without another call, `saveDraft('hello')` runs once. [Follow the example line by line](lib/examples.ts#L35-L84) or choose **See the code and walkthrough** in the app.
+
+Explain code or technical documentation at your preferred reading level with examples, analogies and caveats.
 
 [Open dumbdown](https://dumbdown.alx21.chatgpt.site) · [Download source](https://github.com/agammann/dumbdown/releases/latest) · [Verification](VERIFIED.md)
 
