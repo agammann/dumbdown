@@ -90,6 +90,34 @@ test("rejects incomplete, refused, malformed and invalid shaped outputs", async 
       }),
     );
 });
+test("malformed response envelopes give an explanation error", async () => {
+  for (const data of [
+    null,
+    { status: "completed", output: {} },
+    { status: "completed", output: [null] },
+    { status: "completed", output: [{ content: [null] }] },
+  ]) {
+    await assert.rejects(
+      explain(input, { apiKey: key, fetchImpl: async () => Response.json(data) }),
+      /unreadable explanation/,
+    );
+  }
+});
+
+test("blank fields and missing walkthroughs cannot become Markdown", async () => {
+  for (const patch of [
+    { title: " " }, { steps: [] }, { caveats: [] }, { caveats: [" "] },
+    { steps: [{ title: "Read", explanation: "" }] },
+  ]) {
+    const text = JSON.stringify({ ...result, ...patch });
+    const data = { status: "completed", output: [{ content: [{ type: "output_text", text }] }] };
+    await assert.rejects(
+      explain(input, { apiKey: key, fetchImpl: async () => Response.json(data) }),
+      /incomplete/,
+    );
+  }
+});
+
 test("invalid input and missing key never reach provider", async () => {
   let called = false;
   const fetchImpl = async () => {
