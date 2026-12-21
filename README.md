@@ -2,6 +2,8 @@
 
 **Why does typing `h` and then `hello` save only `hello`?** Each call restarts a timer. After 500 ms without another call, `saveDraft('hello')` runs once. [Follow the example line by line](lib/examples.ts#L35-L84) or choose **See the code and walkthrough** in the app.
 
+**[Try the debounce example](https://project-demos.alx21.chatgpt.site/dumbdown/)** · [Demo source](https://github.com/agammann/dumbdown/blob/main/docs/try-it.html)
+
 Explain code or technical documentation at your preferred reading level with examples, analogies and caveats.
 
 [Open dumbdown](https://dumbdown.alx21.chatgpt.site) · [Download source](https://github.com/agammann/dumbdown/releases/latest) · [Verification](VERIFIED.md)

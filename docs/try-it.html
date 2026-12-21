@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>How debounce works · dumbdown</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#122142; --blue:#2458ec; --muted:#525f78; --line:#dce3ef; --mint:#daf7e8}
+body {margin:0; font:16px/1.5 Arial,Helvetica,sans-serif; color:var(--ink); font-variant-numeric:tabular-nums}
+header,main {max-width:1100px; margin:auto; padding:0 30px}
+header,nav,.row,.brand,.pair,li,.section-title {display:flex; align-items:center; gap:12px}
+.row,li,header {justify-content:space-between}
+header {height:84px; border-bottom:1px solid var(--line)}
+.brand {font-size:25px; letter-spacing:-1px; font-weight:800; gap:9px}
+.brand b {color:#d65f26}
+nav {gap:24px}
+a,button,label,.label,.section-title {font-size:15px; font-weight:bold}
+a {color:var(--blue); text-underline-offset:4px}
+button,input {font:inherit; color:inherit; background:white; border:1px solid #aebdda; border-radius:10px; min-height:46px}
+button {padding:8px 18px; cursor:pointer; font-weight:bold}
+button:hover {color:var(--blue); border-color:currentColor}
+:focus-visible {outline:3px solid #bf500b; outline-offset:4px}
+main {padding-bottom:40px}
+h1 {font-size:clamp(42px,5.4vw,70px); line-height:1.04; letter-spacing:-.06em; margin:42px 0 10px}
+h1 span {color:var(--blue)}
+p {margin:0}
+.lead {font-size:19px; color:var(--muted)}
+.lab {display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(32px,5vw,76px); margin-top:35px}
+section {min-width:0}
+.pair {margin:7px 0 19px}
+#word {padding:8px 14px; min-width:0; flex:1; width:100%; font:bold 22px/1.4 monospace}
+#run {background:var(--blue); color:white; border:0; min-height:50px; flex:none}
+#run:hover {background:#153fbd}
+#millis {font:bold 18px monospace; color:var(--blue)}
+#delay {width:100%; accent-color:var(--blue); margin:0; min-height:36px; cursor:pointer}
+.hint,footer,li,.section-title {color:var(--muted); font-size:14px}
+.result {position:relative; background:var(--mint); color:#124936; border-radius:15px; margin:22px 0; padding:16px 20px 20px; overflow:hidden}
+.result.waiting {background:#eaf0ff; color:#193b97}
+#saved {font:bold 25px/1.35 monospace; overflow-wrap:anywhere; display:block; margin-top:6px; white-space:pre-wrap}
+#bar {position:absolute; inset:auto 0 0; height:6px; background:#1a915e; transform-origin:left}
+.waiting #bar {background:var(--blue)}
+@keyframes timer {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+.timeline {margin-top:24px}
+h2 {font-size:21px; letter-spacing:-.5px; margin:0}
+ol {list-style:none; padding:0; margin:12px 0}
+li {position:relative; padding:8px 0 8px 25px; align-items:baseline}
+li::before,li::after {content:""; position:absolute; background:#c7d2ea; left:6px; top:18px; width:2px; height:100%}
+li::after {width:10px; height:10px; border-radius:50%; left:2px; top:14px; outline:3px solid white; background:#8495ba}
+li:last-child::before {display:none}
+li[data-state=Saved]::after {background:#168257}
+li[data-state=Waiting]::after {background:var(--blue)}
+li code {font-size:16px; color:var(--ink); overflow-wrap:anywhere; white-space:pre-wrap}
+li span {flex:none; font-weight:bold}
+li[data-state=Saved] span {color:#106340}
+.codebox {background:var(--ink); color:#f0f4ff; border-radius:18px; padding:20px 0 22px}
+.section-title {padding:0 24px 17px; color:#c6d4ff; border-bottom:1px solid #334468; justify-content:space-between}
+.section-title a {color:white; font-weight:400; font-size:14px}
+pre {margin:18px 0; font:16px/1.65 monospace; white-space:pre-wrap; overflow-wrap:anywhere}
+.line {display:block; padding:0 14px 0 54px; position:relative; min-height:1.65em}
+.line::before {content:attr(data-no); position:absolute; left:15px; width:2ch; text-align:right; color:#a3b6df; font-size:14px}
+.active {background:#284375; box-shadow:inset 4px 0 #85eab5}
+em {font-style:normal; color:#88ebbf}
+#setup {display:block; border-top:1px solid #334468; padding:17px 22px 0; color:#b6caff; font-size:15px; overflow-wrap:anywhere}
+.explain {margin:22px 0 0; padding:0 4px}
+.explain p {margin-top:6px}
+footer {margin-top:28px; border-top:1px solid var(--line); padding-top:18px}
+@media(max-width:850px) {
+  header,main {max-width:580px; padding-inline:20px}
+  header {height:66px}
+  .brand {font-size:21px; gap:6px}
+  nav {gap:14px}
+  button {padding:8px 13px}
+  h1 {font-size:clamp(33px,9vw,44px); margin:25px 0 8px}
+  .lead {font-size:16px}
+  .lab {display:block; margin-top:19px}
+  .pair {margin-bottom:12px}
+  .timeline,.result {margin:16px 0}
+  .result {padding:12px 15px 16px}
+  #saved {font-size:21px}
+  .lesson {display:flex; flex-direction:column-reverse; gap:18px}
+  .explain {margin:0; padding:0}
+  pre {font-size:14px}
+  .line {padding:0 6px 0 33px}
+  .line::before {left:5px}
+  .section-title {padding-inline:14px}
+}
+@media(max-width:360px) {
+  .brand svg {display:none}
+  header,main {padding-inline:14px}
+  .row {gap:6px; flex-wrap:wrap}
+  li code {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {.waiting #bar {animation:none!important; width:12%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="9" fill="#2458ec"/>
+      <path d="M9 11h18M9 18h13M9 25h8" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span>dumbdown<b>.</b></span>
+  </div>
+  <nav><a href="https://github.com/agammann/dumbdown">GitHub</a><button id="reset">Reset</button></nav>
+</header>
+<main>
+  <h1>How <span>debounce</span> works</h1>
+  <p class="lead">Type a word, then pause. Each edit restarts the wait for a single save.</p>
+  <div class="lab">
+    <section aria-label="Try the timer">
+      <label for="word">Draft word</label>
+      <div class="pair">
+        <input id="word" value="hello" maxlength="48" autocomplete="off" spellcheck="false">
+        <button id="run" aria-describedby="pairHint">Run two calls</button>
+      </div>
+      <div class="row">
+        <label for="delay">Delay before saving</label>
+        <span id="millis"></span>
+      </div>
+      <input type="range" id="delay" min="100" max="2000" step="50" value="500">
+      <p class="hint">Changing the delay starts a fresh wait for this word.</p>
+      <div class="result" id="result" role="status" aria-atomic="true">
+        <div class="row"><b id="state"></b><span id="saves"></span></div>
+        <code id="saved"></code>
+        <div id="bar" aria-hidden="true"></div>
+      </div>
+      <div class="timeline">
+        <div class="row"><h2>Typing timeline</h2><span class="hint" id="mode"></span></div>
+        <ol id="events" aria-label="Latest five calls"></ol>
+        <p class="hint" id="pairHint">The button calls saveLater twice, first with the initial character and then with the whole word.</p>
+      </div>
+    </section>
+    <section class="lesson" aria-label="Code walkthrough">
+      <div class="codebox">
+        <div class="section-title">JavaScript <a href="https://github.com/agammann/dumbdown/blob/5b8e8f40b02d885b31901f7086bbfc60c507867e/lib/examples.ts#L2-L16">lib/examples.ts</a></div>
+        <pre><code id="source"></code></pre>
+        <code id="setup"></code>
+      </div>
+      <div class="explain" aria-live="polite">
+        <h2 id="why"></h2>
+        <p id="reason"></p>
+      </div>
+    </section>
+  </div>
+  <footer>Only this tab remembers the draft. No files or AI calls. The delay is a minimum. A busy browser can run the callback later.</footer>
+</main>
+<script>
+// Verbatim example from lib/examples.ts. The code pane displays this function.
+function debounce(fn, delay) {
+  let timeoutId;
+
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      fn.apply(this, args);
+    }, delay);
+  };
+}
+
+const byId = id => document.getElementById(id);
+const word = byId('word');
+const delay = byId('delay');
+const events = byId('events');
+const lines = debounce.toString().split('\n').map((text, index) => {
+  const line = document.createElement('span');
+  line.className = 'line';
+  line.dataset.no = index + 1;
+  for (const token of text.split(/(function|return|let|clearTimeout|setTimeout|apply)/g)) {
+    const part = document.createElement(/^[a-zA-Z]+$/.test(token) ? 'em' : 'span');
+    part.textContent = token;
+    line.append(part);
+  }
+  byId('source').append(line);
+  return line;
+});
+let saveLater, revision = 0, pending, saves, restarts, sample;
+function explain(title, body, active) {
+  byId('why').textContent = title;
+  byId('reason').textContent = body;
+  lines.forEach(line => line.classList.toggle('active', active.includes(+line.dataset.no)));
+}
+function log(value) {
+  const row = document.createElement('li');
+  const call = document.createElement('code');
+  call.textContent = 'saveLater(' + JSON.stringify(value) + ')';
+  row.append(call, document.createElement('span'));
+  events.append(row);
+  if (events.children.length > 5) events.firstChild.remove();
+  pending = row;
+  mark('Waiting');
+}
+function mark(state) {
+  pending.dataset.state = state;
+  pending.lastChild.textContent = state;
+}
+function count() {
+  byId('saves').textContent = saves + (saves === 1 ? ' save' : ' saves');
+}
+function saveDraft(value) {
+  mark('Saved');
+  pending = null;
+  saves++;
+  count();
+  byId('result').classList.remove('waiting');
+  byId('state').textContent = sample ? 'Example result' : 'Saved in memory';
+  byId('saved').textContent = 'saveDraft(' + JSON.stringify(value) + ')';
+  const intro = restarts
+    ? 'The next call stopped the first timer and started a new one. '
+    : saves > 1 ? 'The earlier save had already run. ' : 'No new call interrupted the timer. ';
+  explain(restarts ? 'Why only the last value?' : saves > 1 ? 'Why another save?' : 'The pause was long enough',
+    intro + 'After at least ' + delay.value + ' ms of quiet, fn.apply runs saveDraft with the last value typed.', [7]);
+  restarts = 0;
+}
+function configure() {
+  // The example has no cancel method. Ignore callbacks from discarded wrappers.
+  const current = ++revision;
+  saveLater = debounce(value => {
+    if (current === revision) saveDraft(value);
+  }, +delay.value);
+  byId('millis').textContent = delay.value + ' ms';
+  delay.setAttribute('aria-valuetext', delay.value + ' milliseconds');
+  byId('setup').textContent = 'const saveLater = debounce(saveDraft, ' + delay.value + ');';
+}
+function call(value, changedDelay = false) {
+  if (pending) {
+    mark(changedDelay ? 'Superseded' : 'Cancelled');
+    restarts++;
+  }
+  log(value);
+  byId('mode').textContent = 'Live · last five calls';
+  byId('state').textContent = saves ? 'Waiting · last save below' : 'Waiting for a pause';
+  byId('result').classList.add('waiting');
+  const bar = byId('bar');
+  bar.style.animation = 'none';
+  void bar.offsetWidth;
+  bar.style.animation = 'timer ' + delay.value + 'ms linear both';
+  if (changedDelay) {
+    explain('A fresh delay', 'The demo creates a new wrapper and ignores any old callback. Your new wait starts now.', [1,2,6]);
+  } else if (restarts) {
+    explain('Restart the wait', 'clearTimeout cancels the previous timer. Even an identical value starts the wait again.', [5,6]);
+  } else {
+    explain('Remember the timer', 'The wrapper keeps timeoutId between calls. A new edit can use it to cancel this wait.', [2,6]);
+  }
+  saveLater(value);
+}
+function begin(example) {
+  sample = example;
+  pending = null;
+  saves = restarts = 0;
+  events.replaceChildren();
+  byId('saved').textContent = 'No save yet';
+  count();
+  configure();
+}
+function reset() {
+  word.value = 'hello';
+  delay.value = '500';
+  begin(true);
+  // Show the README's worked result immediately, without inventing timestamps.
+  log('h');
+  mark('Cancelled');
+  restarts = 1;
+  log('hello');
+  saveDraft('hello');
+  byId('mode').textContent = 'Worked example';
+}
+word.oninput = () => {
+  if (sample) begin(false);
+  call(word.value);
+};
+delay.oninput = () => {
+  if (sample) begin(false);
+  else configure();
+  call(word.value, true);
+};
+byId('run').onclick = () => {
+  begin(false);
+  call(Array.from(word.value)[0] || '');
+  call(word.value);
+};
+byId('reset').onclick = reset;
+reset();
+</script>
+</body>
+</html>
+<!--
+MIT License
+
+Copyright (c) 2026 dumbdown contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
