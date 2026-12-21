@@ -2,6 +2,11 @@
 
 [Latest source release](https://github.com/agammann/dumbdown/releases/latest)
 
+## 1.0.7
+
+- Open the saved debounce and documentation walkthroughs above the API key controls without changing the editor or making a model request. The debounce glossary explains how `this` and `apply` preserve the latest caller and arguments. The fictional notes guide covers offline edits and conflict review.
+- Open `docs/try-it.html` from the extracted ZIP to try debounce offline. The timeline shows which calls were cancelled, which save ran and when a delay change superseded a pending save.
+
 ## 1.0.6
 
 Show examples before the API key controls and move focus to the source when an example is selected. Label the saved explanation and warn when the input changes.

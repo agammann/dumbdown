@@ -1,6 +1,6 @@
 # Version 1 support and recovery
 
-The [v1.0.5 source release](https://github.com/agammann/dumbdown/releases/tag/v1.0.5) supports Node.js 24.x or Node 26.13.1+ within Node 26, with npm. The development checkout includes later changes. The earlier v1.0.4 source archive was verified with Node.js 24 and npm on Windows x64 and Linux. See [verification](../VERIFIED.md) for the release and checkout checks.
+Version 1.0.7 supports Node.js 24.x or Node 26.13.1+ within Node 26, with npm. The earlier v1.0.4 source archive was verified with Node.js 24 and npm on Windows x64 and Linux. See [verification](../VERIFIED.md) for the release and checkout checks.
 
 The web app's ordinary controls work without native WebMCP. Its native tool requires experimental browser support and uses the selected mode and the same visible explanation.
 

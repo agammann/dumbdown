@@ -2,17 +2,19 @@
 
 **Why does typing `h` and then `hello` save only `hello`?** Each call restarts a timer. After 500 ms without another call, `saveDraft('hello')` runs once. [Follow the example line by line](lib/examples.ts#L35-L84) or choose **See the code and walkthrough** in the app.
 
-**[Try the debounce example](https://project-demos.alx21.chatgpt.site/dumbdown/)** · [Demo source](https://github.com/agammann/dumbdown/blob/main/docs/try-it.html)
+**[Try the debounce example](https://project-demos.alx21.chatgpt.site/dumbdown/)** · [Demo source](docs/try-it.html)
 
 Explain code or technical documentation at your preferred reading level with examples, analogies and caveats.
 
 [Open dumbdown](https://dumbdown.alx21.chatgpt.site) · [Download source](https://github.com/agammann/dumbdown/releases/latest) · [Verification](VERIFIED.md)
 
-This checkout contains version 1.0.6.
+This checkout contains version 1.0.7.
+
+To try debounce offline, open `docs/try-it.html` from the extracted ZIP in a browser. Choose **Run two calls** or type a word. Changing the delay while a save is pending marks it **Superseded** and starts a fresh wait. The demo keeps the draft in memory and needs no installation or model.
 
 ## Start in the browser
 
-1. Choose **See the code and walkthrough** to read the hand-written debounce example without a key, download or API call. The example leaves your editor untouched.
+1. Choose **See the code and walkthrough** and expand **Terms decoded** for `this` and `apply`. Or choose **See the documentation and walkthrough** for a fictional notes app that queues offline edits and keeps both conflicting copies. Once the page loads, either walkthrough works without a network request and leaves your editor untouched.
 2. Choose **Code** or **Documentation** and your reading level.
 3. The initial **OpenAI · your API key** mode requires your API key and consent. For a free local experiment, choose **On this device · experimental** instead. Then select **Dumb it down** and compare the explanation with your original source.
 4. **Copy explanation** or **Download** saves Markdown. Keep your original source separately before closing or reloading.
@@ -33,10 +35,10 @@ The browser app does not save source, keys or explanations in browser storage or
 
 ## Install the source
 
-Version 1.0.6 supports Node.js **24.x** or **26.13.1 and later within Node 26**, with npm. Download the versioned source ZIP and SHA256SUMS from the [latest release](https://github.com/agammann/dumbdown/releases/latest). Compare the ZIP's SHA-256 hash with the listed checksum, then extract the archive into a new folder. On Windows, use the downloaded filename in this command to calculate the hash.
+Version 1.0.7 supports Node.js **24.x** or **26.13.1 and later within Node 26**, with npm. For a published version, download its source ZIP and `SHA256SUMS` together from [GitHub Releases](https://github.com/agammann/dumbdown/releases). Compare the ZIP's SHA-256 hash with the listed checksum, then extract the archive into a new folder. On Windows, use the downloaded filename in this command to calculate the hash.
 
 ```powershell
-Get-FileHash .\dumbdown_1.0.6_source.zip -Algorithm SHA256
+Get-FileHash .\dumbdown_1.0.7_source.zip -Algorithm SHA256
 ```
 
 From the extracted root:
@@ -46,7 +48,7 @@ npm ci
 npm run dev
 ```
 
-Open the printed localhost URL, normally port 5173. The first dependency/model download requires internet access. The website needs no operator `.env.local`; the visitor enters their own key in the page for optional hosted mode.
+Open the printed localhost URL, normally port 5173. Installing dependencies and downloading optional device models require internet access. The website needs no operator `.env.local`; the visitor enters their own key in the page for optional hosted mode.
 
 To run the compiled Worker locally:
 
