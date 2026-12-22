@@ -8,7 +8,7 @@ Explain code or technical documentation at your preferred reading level with exa
 
 [Open dumbdown](https://dumbdown.alx21.chatgpt.site) · [Download source](https://github.com/agammann/dumbdown/releases/latest) · [Verification](VERIFIED.md)
 
-This checkout contains version 1.0.7.
+This checkout contains version 1.0.8.
 
 To try debounce offline, open `docs/try-it.html` from the extracted ZIP in a browser. Choose **Run two calls** or type a word. Changing the delay while a save is pending marks it **Superseded** and starts a fresh wait. The demo keeps the draft in memory and needs no installation or model.
 
@@ -35,10 +35,10 @@ The browser app does not save source, keys or explanations in browser storage or
 
 ## Install the source
 
-Version 1.0.7 supports Node.js **24.x** or **26.13.1 and later within Node 26**, with npm. For a published version, download its source ZIP and `SHA256SUMS` together from [GitHub Releases](https://github.com/agammann/dumbdown/releases). Compare the ZIP's SHA-256 hash with the listed checksum, then extract the archive into a new folder. On Windows, use the downloaded filename in this command to calculate the hash.
+Version 1.0.8 supports Node.js **24.x** or **26.13.1 and later within Node 26**, with npm. For a published version, download its source ZIP and `SHA256SUMS` together from [GitHub Releases](https://github.com/agammann/dumbdown/releases). Compare the ZIP's SHA-256 hash with the listed checksum, then extract the archive into a new folder. On Windows, use the downloaded filename in this command to calculate the hash.
 
 ```powershell
-Get-FileHash .\dumbdown_1.0.7_source.zip -Algorithm SHA256
+Get-FileHash .\dumbdown_1.0.8_source.zip -Algorithm SHA256
 ```
 
 From the extracted root:

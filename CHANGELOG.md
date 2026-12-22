@@ -2,6 +2,10 @@
 
 [Latest source release](https://github.com/agammann/dumbdown/releases/latest)
 
+## 1.0.8
+
+- Incomplete explanations and malformed provider responses now show a readable error. The CLI rejects blank titles and missing walkthroughs before producing Markdown.
+
 ## 1.0.7
 
 - Open the saved debounce and documentation walkthroughs above the API key controls without changing the editor or making a model request. The debounce glossary explains how `this` and `apply` preserve the latest caller and arguments. The fictional notes guide covers offline edits and conflict review.
