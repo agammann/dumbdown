@@ -146,6 +146,17 @@ footer {margin-top:28px; border-top:1px solid var(--line); padding-top:18px}
       </div>
     </section>
   </div>
+  <section aria-labelledby="concept-heading">
+    <h2 id="concept-heading">Try more JavaScript concepts</h2>
+    <label for="concept">Choose a concept</label>
+    <select id="concept"><option value="map">Map: transform values</option><option value="filter">Filter: keep matching values</option><option value="reduce">Reduce: accumulate values</option></select>
+    <label for="numbers">Comma-separated numbers (up to 12)</label>
+    <input id="numbers" maxlength="100" value="1, 2, 3, 4" inputmode="text">
+    <label for="operand" id="operand-label">Multiply by</label><input type="number" id="operand" min="-1000" max="1000" value="2">
+    <pre><code id="concept-code"></code></pre>
+    <p id="concept-result" role="status"></p>
+    <p id="concept-reason"></p>
+  </section>
   <footer>Only this tab remembers the draft. No files or AI calls. The delay is a minimum. A busy browser can run the callback later.</footer>
 </main>
 <script>
@@ -256,7 +267,40 @@ function begin(example) {
   count();
   configure();
 }
+function renderConcept() {
+  const name = byId('concept').value;
+  const input = byId('numbers').value;
+  const parts = input.split(',').map(value => value.trim());
+  const values = parts.map(Number);
+  const operand = byId('operand').valueAsNumber;
+  byId('operand-label').textContent = name === 'map' ? 'Multiply by' : name === 'filter' ? 'Keep greater than' : 'Starting total';
+  if (!input.trim() || parts.length > 12 || parts.some(part => !part) || values.some(value => !Number.isFinite(value) || Math.abs(value) > 1000) || !Number.isFinite(operand) || Math.abs(operand) > 1000) {
+    byId('concept-code').textContent = '';
+    byId('concept-result').textContent = 'Enter 1–12 numbers and a parameter between −1000 and 1000.';
+    byId('concept-reason').textContent = '';
+    return;
+  }
+  const numbers = JSON.stringify(values);
+  if (name === 'map') {
+    byId('concept-code').textContent = numbers + '.map(n => n * ' + operand + ')';
+    byId('concept-result').textContent = JSON.stringify(values.map(n => n * operand));
+    byId('concept-reason').textContent = 'Map returns one transformed value for every original element.';
+  } else if (name === 'filter') {
+    byId('concept-code').textContent = numbers + '.filter(n => n > ' + operand + ')';
+    byId('concept-result').textContent = JSON.stringify(values.filter(n => n > operand));
+    byId('concept-reason').textContent = 'Filter keeps only elements where the condition is true.';
+  } else {
+    byId('concept-code').textContent = numbers + '.reduce((sum, n) => sum + n, ' + operand + ')';
+    byId('concept-result').textContent = String(values.reduce((sum, n) => sum + n, operand));
+    byId('concept-reason').textContent = 'Reduce carries an accumulated value through each array element.';
+  }
+}
+for (const id of ['concept', 'numbers', 'operand']) byId(id).oninput = renderConcept;
 function reset() {
+  byId('concept').value = 'map';
+  byId('numbers').value = '1, 2, 3, 4';
+  byId('operand').value = '2';
+  renderConcept();
   word.value = 'hello';
   delay.value = '500';
   begin(true);
