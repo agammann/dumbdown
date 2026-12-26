@@ -15,7 +15,7 @@ To try debounce offline, open `docs/try-it.html` from the extracted ZIP in a bro
 ## Start in the browser
 
 1. Choose **See the code and walkthrough** and expand **Terms decoded** for `this` and `apply`. Or choose **See the documentation and walkthrough** for a fictional notes app that queues offline edits and keeps both conflicting copies. Once the page loads, either walkthrough works without a network request and leaves your editor untouched.
-2. Choose **Code** or **Documentation** and your reading level.
+2. Choose **Code** or **Documentation** and your reading level. If you select an example after typing your own text, choose **Cancel** to keep your draft or **OK** to replace it.
 3. The initial **OpenAI · your API key** mode requires your API key and consent. For a free local experiment, choose **On this device · experimental** instead. Then select **Dumb it down** and compare the explanation with your original source.
 4. **Copy explanation** or **Download** saves Markdown. Keep your original source separately before closing or reloading.
 

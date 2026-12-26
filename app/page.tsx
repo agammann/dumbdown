@@ -197,6 +197,11 @@ export default function Home() {
     setError("");
   }
   function selectExample(i: number) {
+    if (
+      source.trim() &&
+      !examples.some((example) => example.source === source) &&
+      !window.confirm("Replace your draft with this example? Copy anything you want to keep first.")
+    ) return;
     document.getElementById("source-heading")?.focus();
     revision.current++;
     setSource(examples[i].source);
