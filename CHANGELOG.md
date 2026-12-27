@@ -2,6 +2,10 @@
 
 [Latest source release](https://github.com/agammann/dumbdown/releases/latest)
 
+## 1.0.9
+
+- Try map, filter and reduce examples. Confirm before replacing a custom draft.
+
 ## 1.0.8
 
 - Incomplete explanations and malformed provider responses now show a readable error. The CLI rejects blank titles and missing walkthroughs before producing Markdown.
